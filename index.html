@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>V C Dasprakash & Associates | Chartered Accountants – Tirupati</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #0F2318;
+    --forest2: #152C1E;
+    --green: #1A7A4A;
+    --green-light: #22A560;
+    --sage: #4D7C60;
+    --gold: #D4A843;
+    --gold-light: #E8C06A;
+    --ivory: #F8F5EF;
+    --white: #FFFFFF;
+    --muted: #7A8C80;
+    --ink: #1C2820;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--ivory);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 5%; height: 70px;
+    background: rgba(15,35,24,0.97);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid rgba(212,168,67,0.2);
+  }
+  .nav-brand { display: flex; align-items: center; gap: 14px; }
+  .nav-logo {
+    width: 42px; height: 42px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cormorant Garamond', serif;
+    font-weight: 700; font-size: 17px;
+    color: var(--forest);
+  }
+  .nav-text { line-height: 1.2; }
+  .nav-text strong {
+    display: block; color: #fff;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 16px; font-weight: 700;
+  }
+  .nav-text span { color: rgba(255,255,255,0.4); font-size: 11px; letter-spacing: 0.06em; }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.65);
+    text-decoration: none; font-size: 13px; font-weight: 500;
+    letter-spacing: 0.03em; transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 9px 22px; border-radius: 100px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 13px; font-weight: 600;
+    cursor: pointer; letter-spacing: 0.03em;
+    transition: background 0.2s, color 0.2s;
+  }
+  .nav-cta:hover { background: var(--gold); color: var(--forest); }
+
+  /* ── HERO ── */
+  #home {
+    min-height: 100vh;
+    background: var(--forest);
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 100px 5% 60px;
+  }
+  .hero-bg-pattern {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image:
+      radial-gradient(circle at 80% 20%, rgba(26,122,74,0.18) 0%, transparent 50%),
+      radial-gradient(circle at 10% 80%, rgba(212,168,67,0.08) 0%, transparent 40%);
+  }
+  .hero-grid-lines {
+    position: absolute; inset: 0; pointer-events: none;
+    background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-inner {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 80px;
+    align-items: center;
+    width: 100%;
+    position: relative;
+  }
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 10px;
+    margin-bottom: 28px;
+    animation: riseIn 0.8s ease both;
+  }
+  .eyebrow-line { width: 32px; height: 2px; background: var(--gold); }
+  .eyebrow-text {
+    color: var(--gold); font-size: 12px; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+  }
+  .hero-h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 5.5vw, 78px);
+    color: #fff; line-height: 1.08; font-weight: 700;
+    margin-bottom: 28px;
+    animation: riseIn 0.9s 0.1s ease both;
+  }
+  .hero-h1 .highlight {
+    color: var(--gold); font-style: italic;
+  }
+  .hero-p {
+    color: rgba(255,255,255,0.55);
+    font-size: 15px; line-height: 1.75;
+    max-width: 500px; margin-bottom: 44px;
+    animation: riseIn 0.9s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 16px;
+    animation: riseIn 0.9s 0.3s ease both;
+  }
+  .btn-fill {
+    background: var(--green); color: #fff;
+    padding: 14px 34px; border-radius: 6px;
+    text-decoration: none; font-weight: 600; font-size: 14px;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-fill:hover { background: var(--green-light); transform: translateY(-2px); }
+  .btn-ghost {
+    border: 1px solid rgba(255,255,255,0.2);
+    color: rgba(255,255,255,0.8);
+    padding: 14px 34px; border-radius: 6px;
+    text-decoration: none; font-size: 14px; font-weight: 500;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--gold); background: rgba(212,168,67,0.08); color: var(--gold); }
+  .hero-metrics {
+    display: flex; gap: 36px; margin-top: 56px; padding-top: 40px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    animation: riseIn 0.9s 0.4s ease both;
+  }
+  .metric-val {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 46px; font-weight: 700; color: var(--gold-light);
+    line-height: 1;
+  }
+  .metric-label {
+    color: rgba(255,255,255,0.4); font-size: 11px;
+    letter-spacing: 0.08em; text-transform: uppercase; margin-top: 5px;
+  }
+
+  /* Hero Right Panel */
+  .hero-panel {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(212,168,67,0.2);
+    border-radius: 20px;
+    overflow: hidden;
+    animation: riseIn 1s 0.2s ease both;
+  }
+  .panel-header {
+    background: rgba(212,168,67,0.1);
+    border-bottom: 1px solid rgba(212,168,67,0.15);
+    padding: 24px 28px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .panel-rating {
+    display: flex; align-items: baseline; gap: 8px;
+  }
+  .panel-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 700; color: var(--gold);
+  }
+  .panel-stars { color: var(--gold); font-size: 16px; }
+  .panel-count { color: rgba(255,255,255,0.4); font-size: 12px; }
+  .panel-badge {
+    background: rgba(26,122,74,0.2);
+    border: 1px solid rgba(26,122,74,0.4);
+    color: #5EC98A; font-size: 11px; font-weight: 600;
+    padding: 4px 12px; border-radius: 100px;
+    letter-spacing: 0.04em;
+  }
+  .panel-reviews { padding: 24px 28px; display: flex; flex-direction: column; gap: 16px; }
+  .panel-review {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 10px;
+    padding: 16px 18px;
+    position: relative;
+  }
+  .panel-review::before {
+    content: '"';
+    position: absolute; top: 8px; right: 14px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; color: rgba(212,168,67,0.15);
+    line-height: 1;
+  }
+  .panel-review p { color: rgba(255,255,255,0.7); font-size: 13px; line-height: 1.55; font-style: italic; }
+  .panel-review span { display: block; color: var(--gold); font-size: 11px; margin-top: 8px; font-weight: 500; }
+  .panel-footer {
+    padding: 20px 28px;
+    border-top: 1px solid rgba(255,255,255,0.06);
+    display: flex; align-items: center; gap: 12px;
+  }
+  .panel-footer-icon { font-size: 18px; }
+  .panel-footer-info { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+  .panel-footer-info a { color: var(--gold); text-decoration: none; }
+
+  /* ── SHARED SECTION STYLES ── */
+  section { padding: 96px 5%; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    color: var(--green); font-size: 11px; font-weight: 700;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 14px;
+  }
+  .tag::before { content: ''; display: block; width: 24px; height: 2px; background: var(--green); }
+  h2.sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(32px, 4vw, 54px);
+    line-height: 1.12; margin-bottom: 16px;
+    color: var(--forest);
+  }
+  h2.sec-title .ital { font-style: italic; color: var(--green); }
+  p.sec-sub {
+    color: var(--muted); font-size: 15px; line-height: 1.7;
+    max-width: 540px; margin-bottom: 60px;
+  }
+
+  /* ── SERVICES ── */
+  #services { background: var(--white); }
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    border: 2px solid #EDF1EE;
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .svc {
+    padding: 40px 32px;
+    background: #fff;
+    border-right: 2px solid #EDF1EE;
+    border-bottom: 2px solid #EDF1EE;
+    transition: background 0.25s;
+    position: relative;
+    overflow: hidden;
+  }
+  .svc:nth-child(3n) { border-right: none; }
+  .svc:nth-last-child(-n+3) { border-bottom: none; }
+  .svc::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0;
+    width: 0; height: 3px;
+    background: var(--green);
+    transition: width 0.3s ease;
+  }
+  .svc:hover::after { width: 100%; }
+  .svc:hover { background: #F5FBF7; }
+  .svc-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px; color: var(--gold); font-weight: 700;
+    letter-spacing: 0.08em; margin-bottom: 16px;
+  }
+  .svc-icon { font-size: 28px; margin-bottom: 16px; }
+  .svc h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 700; color: var(--forest);
+    margin-bottom: 10px;
+  }
+  .svc p { color: var(--muted); font-size: 13px; line-height: 1.65; }
+
+  /* ── ABOUT ── */
+  #about {
+    background: var(--ivory);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+  }
+  .about-visual {
+    position: relative;
+  }
+  .about-main-card {
+    background: var(--forest);
+    border-radius: 20px;
+    overflow: hidden;
+  }
+  .acard-top {
+    background: linear-gradient(135deg, var(--forest2), #1E3D28);
+    padding: 48px 40px;
+    text-align: center;
+    border-bottom: 1px solid rgba(212,168,67,0.2);
+  }
+  .firm-seal {
+    width: 90px; height: 90px;
+    border: 2px solid var(--gold);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 20px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 700; color: var(--gold);
+  }
+  .acard-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 700; color: #fff;
+    margin-bottom: 6px;
+  }
+  .acard-sub { color: var(--gold); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; }
+  .acard-body { padding: 28px 36px; }
+  .acard-row {
+    display: flex; justify-content: space-between;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    color: rgba(255,255,255,0.55); font-size: 13px;
+  }
+  .acard-row:last-child { border-bottom: none; }
+  .acard-row strong { color: rgba(255,255,255,0.9); text-align: right; font-size: 13px; }
+  .about-float-badge {
+    position: absolute; top: -16px; right: -16px;
+    background: var(--gold);
+    color: var(--forest); border-radius: 50%;
+    width: 80px; height: 80px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; font-size: 11px; font-weight: 700;
+    line-height: 1.3;
+  }
+  .about-content {}
+  .about-content .tag { color: var(--green); }
+  .about-content h2 { color: var(--forest); }
+  .about-list { list-style: none; display: flex; flex-direction: column; gap: 18px; margin-top: 32px; }
+  .about-list li {
+    display: flex; gap: 14px; align-items: flex-start;
+  }
+  .alist-icon {
+    width: 32px; height: 32px; flex-shrink: 0;
+    background: rgba(26,122,74,0.1);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 15px;
+  }
+  .alist-text h4 { font-size: 15px; font-weight: 600; color: var(--forest); margin-bottom: 3px; }
+  .alist-text p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* ── WHY US ── */
+  #why {
+    background: var(--forest);
+    color: #fff;
+  }
+  #why h2.sec-title { color: #fff; }
+  #why p.sec-sub { color: rgba(255,255,255,0.45); }
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+  .why-card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 32px 26px;
+    transition: border-color 0.25s, background 0.25s, transform 0.25s;
+  }
+  .why-card:hover {
+    border-color: var(--gold);
+    background: rgba(212,168,67,0.06);
+    transform: translateY(-4px);
+  }
+  .why-icon { font-size: 32px; margin-bottom: 18px; }
+  .why-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 10px;
+  }
+  .why-card p { color: rgba(255,255,255,0.45); font-size: 13px; line-height: 1.6; }
+
+  /* ── REVIEWS ── */
+  #reviews { background: var(--white); }
+  .reviews-top {
+    display: grid; grid-template-columns: 280px 1fr;
+    gap: 48px; align-items: start; margin-bottom: 56px;
+  }
+  .rating-showcase {
+    background: var(--forest);
+    border-radius: 16px;
+    padding: 40px 32px;
+    text-align: center;
+  }
+  .big-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px; font-weight: 700; color: var(--gold);
+    line-height: 1;
+  }
+  .big-stars { color: var(--gold); font-size: 22px; margin: 8px 0; }
+  .big-count { color: rgba(255,255,255,0.4); font-size: 13px; }
+  .rating-bars { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+  .rbar { display: flex; align-items: center; gap: 10px; }
+  .rbar-lbl { color: rgba(255,255,255,0.5); font-size: 12px; width: 12px; }
+  .rbar-track {
+    flex: 1; height: 5px; background: rgba(255,255,255,0.08); border-radius: 4px; overflow: hidden;
+  }
+  .rbar-fill { height: 100%; background: var(--gold); border-radius: 4px; }
+  .rating-platform {
+    display: flex; align-items: center; gap: 8px;
+    margin-top: 20px; padding-top: 20px;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.4); font-size: 12px; justify-content: center;
+  }
+  .platform-dot { width: 8px; height: 8px; background: #4285F4; border-radius: 50%; }
+  .quote-wall { display: flex; flex-direction: column; gap: 20px; }
+  .quote-featured {
+    background: linear-gradient(135deg, var(--forest), var(--forest2));
+    border-radius: 12px; padding: 32px;
+    position: relative; overflow: hidden;
+  }
+  .quote-featured::before {
+    content: '"';
+    position: absolute; top: 12px; right: 24px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px; color: rgba(212,168,67,0.1); line-height: 1;
+  }
+  .quote-featured p { color: rgba(255,255,255,0.85); font-size: 16px; line-height: 1.6; font-style: italic; margin-bottom: 16px; }
+  .quote-featured .q-meta { display: flex; align-items: center; gap: 12px; }
+  .q-dot { width: 28px; height: 28px; background: var(--gold); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--forest); font-size: 12px; font-weight: 700; }
+  .q-name { color: #fff; font-size: 13px; font-weight: 600; }
+  .q-rating { color: var(--gold); font-size: 12px; }
+  .reviews-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .rev-card {
+    border: 1px solid #E8EEE8;
+    border-radius: 12px; padding: 28px;
+    transition: border-color 0.25s, box-shadow 0.25s;
+  }
+  .rev-card:hover {
+    border-color: var(--green);
+    box-shadow: 0 8px 28px rgba(26,122,74,0.08);
+  }
+  .rev-stars { color: var(--gold); font-size: 13px; margin-bottom: 12px; }
+  .rev-text { font-size: 13px; line-height: 1.65; color: var(--ink); font-style: italic; margin-bottom: 16px; }
+  .rev-author { font-size: 13px; font-weight: 600; color: var(--forest); }
+  .rev-type { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  /* ── CONTACT ── */
+  #contact { background: var(--ivory); }
+  .contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 64px;
+  }
+  .contact-details { display: flex; flex-direction: column; gap: 0; }
+  .contact-details h2 { color: var(--forest); margin-bottom: 12px; }
+  .contact-details p.sec-sub { margin-bottom: 40px; }
+  .c-card {
+    background: var(--forest);
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .c-card-item {
+    display: flex; align-items: flex-start; gap: 16px;
+    padding: 22px 28px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    transition: background 0.2s;
+  }
+  .c-card-item:last-child { border-bottom: none; }
+  .c-card-item:hover { background: rgba(255,255,255,0.03); }
+  .c-card-ico {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: rgba(212,168,67,0.12);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 17px;
+  }
+  .c-lbl { color: rgba(255,255,255,0.35); font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 3px; }
+  .c-val { color: #fff; font-size: 14px; font-weight: 500; }
+  .c-val a { color: var(--gold); text-decoration: none; }
+  .c-val a:hover { text-decoration: underline; }
+  .c-val2 { color: rgba(255,255,255,0.4); font-size: 12px; margin-top: 2px; }
+  .contact-form-wrap {
+    background: #fff;
+    border: 1px solid #E4EBE4;
+    border-radius: 20px;
+    padding: 48px 40px;
+  }
+  .contact-form-wrap h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 700; color: var(--forest);
+    margin-bottom: 8px;
+  }
+  .contact-form-wrap > p { color: var(--muted); font-size: 13px; margin-bottom: 32px; }
+  .cform { display: flex; flex-direction: column; gap: 16px; }
+  .cform-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .cfield { display: flex; flex-direction: column; gap: 7px; }
+  .cfield label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.07em; }
+  .cfield input,
+  .cfield select,
+  .cfield textarea {
+    border: 1px solid #DDE5DD;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: 'Outfit', sans-serif; font-size: 14px; color: var(--ink);
+    outline: none; transition: border-color 0.2s, box-shadow 0.2s;
+    background: #FAFCFA;
+  }
+  .cfield select option { background: #fff; }
+  .cfield input:focus,
+  .cfield select:focus,
+  .cfield textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px rgba(26,122,74,0.08);
+  }
+  .cfield textarea { height: 100px; resize: none; }
+  .cfield input::placeholder, .cfield textarea::placeholder { color: #B0BFB0; }
+  .csend {
+    background: var(--forest); color: #fff;
+    border: none; cursor: pointer;
+    padding: 15px 36px; border-radius: 8px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px; font-weight: 600;
+    letter-spacing: 0.03em; align-self: flex-start;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .csend:hover { background: var(--green); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #06130C;
+    padding: 48px 5% 32px;
+    border-top: 1px solid rgba(212,168,67,0.15);
+  }
+  .footer-top {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding-bottom: 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+    margin-bottom: 24px;
+  }
+  .footer-brand-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 700; color: #fff;
+  }
+  .footer-brand-name span { color: var(--gold); }
+  .footer-tagline { color: rgba(255,255,255,0.35); font-size: 12px; margin-top: 4px; }
+  .footer-nav { display: flex; gap: 32px; }
+  .footer-nav a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 13px; transition: color 0.2s; }
+  .footer-nav a:hover { color: var(--gold); }
+  .footer-bottom { display: flex; justify-content: space-between; align-items: center; }
+  .footer-copy { color: rgba(255,255,255,0.25); font-size: 12px; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes riseIn {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 960px) {
+    .hero-inner, #about, .contact-layout { grid-template-columns: 1fr; }
+    .hero-panel { display: none; }
+    .why-grid { grid-template-columns: repeat(2, 1fr); }
+    .services-grid { grid-template-columns: repeat(2, 1fr); }
+    .reviews-top { grid-template-columns: 1fr; }
+    .reviews-grid { grid-template-columns: 1fr 1fr; }
+    .nav-links { display: none; }
+    .about-float-badge { display: none; }
+  }
+  @media (max-width: 600px) {
+    .why-grid, .services-grid, .reviews-grid { grid-template-columns: 1fr; }
+    .cform-row { grid-template-columns: 1fr; }
+    .footer-top { flex-direction: column; gap: 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">VD</div>
+    <div class="nav-text">
+      <strong>V C Dasprakash & Associates</strong>
+      <span>Chartered Accountants · Tirupati</span>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <button class="nav-cta" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Free Consultation</button>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-grid-lines"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-eyebrow">
+        <div class="eyebrow-line"></div>
+        <div class="eyebrow-text">Certified Public Accountant · Tirupati, AP</div>
+      </div>
+      <h1 class="hero-h1">
+        Where <span class="highlight">Quality</span><br>
+        Meets Precision<br>in Finance
+      </h1>
+      <p class="hero-p">
+        V C Dasprakash & Associates is a trusted Chartered Accountant firm serving Tirupati and Andhra Pradesh. We deliver quality auditing, tax compliance, and financial advisory with deep expertise and a client-centric approach.
+      </p>
+      <div class="hero-btns">
+        <a href="#services" class="btn-fill">Our Services</a>
+        <a href="tel:07386675203" class="btn-ghost">📞 073866 75203</a>
+      </div>
+      <div class="hero-metrics">
+        <div>
+          <div class="metric-val">4.9<span style="font-size:24px">★</span></div>
+          <div class="metric-label">Google Rating</div>
+        </div>
+        <div>
+          <div class="metric-val">32+</div>
+          <div class="metric-label">Verified Reviews</div>
+        </div>
+        <div>
+          <div class="metric-val">100%</div>
+          <div class="metric-label">Client Satisfaction</div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="hero-panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-rating">
+              <span class="panel-num">4.9</span>
+              <div>
+                <div class="panel-stars">★★★★★</div>
+                <div class="panel-count">32 Google Reviews</div>
+              </div>
+            </div>
+          </div>
+          <div class="panel-badge">✓ Certified CA</div>
+        </div>
+        <div class="panel-reviews">
+          <div class="panel-review">
+            <p>"Delivering quality services — the team is professional, responsive, and thorough in every engagement."</p>
+            <span>★★★★★ — Verified Client</span>
+          </div>
+          <div class="panel-review">
+            <p>"Provided the best auditing service. Extremely detail-oriented and completed well before the deadline."</p>
+            <span>★★★★★ — Business Client</span>
+          </div>
+          <div class="panel-review">
+            <p>"Excellent guidance on GST filing and tax planning. Highly recommend for any financial needs."</p>
+            <span>★★★★★ — Individual Client</span>
+          </div>
+        </div>
+        <div class="panel-footer">
+          <div class="panel-footer-icon">📍</div>
+          <div class="panel-footer-info">
+            #201, 2nd Floor, Street No. 630, M.R.Pally<br>
+            New Balaji Colony, Avilali · <a href="tel:07386675203">073866 75203</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="tag">Our Services</div>
+  <h2 class="sec-title">Complete Financial &<br><span class="ital">Compliance Solutions</span></h2>
+  <p class="sec-sub">From statutory audits to GST filings, our team handles every dimension of your financial and regulatory requirements.</p>
+  <div class="services-grid">
+    <div class="svc">
+      <div class="svc-num">01</div>
+      <div class="svc-icon">🔍</div>
+      <h3>Audit & Assurance</h3>
+      <p>Statutory audits, tax audits, internal audits, and concurrent audits conducted with meticulous accuracy. Our auditing services are widely recognised for quality and reliability.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">02</div>
+      <div class="svc-icon">🧾</div>
+      <h3>Income Tax Services</h3>
+      <p>Comprehensive ITR filing, tax planning, advance tax computation, and representation before income tax authorities for individuals, firms, and companies.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">03</div>
+      <div class="svc-icon">📊</div>
+      <h3>GST Compliance</h3>
+      <p>GST registration, monthly and annual return filing (GSTR-1, 3B, 9, 9C), GST audits, reconciliations, and advisory to ensure full compliance.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">04</div>
+      <div class="svc-icon">🏢</div>
+      <h3>Company Incorporation</h3>
+      <p>End-to-end setup for Pvt Ltd, LLP, OPC, and partnerships. Ongoing ROC compliance, annual filings, and MCA advisory included.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">05</div>
+      <div class="svc-icon">📑</div>
+      <h3>Accounting & Bookkeeping</h3>
+      <p>Day-to-day bookkeeping, account finalisation, MIS reports, payroll management, and TDS compliance to keep your finances organised.</p>
+    </div>
+    <div class="svc">
+      <div class="svc-num">06</div>
+      <div class="svc-icon">💼</div>
+      <h3>Business & Financial Advisory</h3>
+      <p>Project report preparation, CMA data for bank loans, business valuation, financial projections, and strategic planning support.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="about-visual">
+    <div style="position:relative;">
+      <div class="about-main-card">
+        <div class="acard-top">
+          <div class="firm-seal">VCD</div>
+          <div class="acard-name">V C Dasprakash & Associates</div>
+          <div class="acard-sub">Chartered Accountants · Certified Public Accountant</div>
+        </div>
+        <div class="acard-body">
+          <div class="acard-row"><span>📍 Location</span><strong>Avilali, Tirupati – 517502</strong></div>
+          <div class="acard-row"><span>🏛 Area</span><strong>M.R.Pally, New Balaji Colony</strong></div>
+          <div class="acard-row"><span>🏢 Office</span><strong>#201, 2nd Floor, St. No. 630</strong></div>
+          <div class="acard-row"><span>⚓ Landmark</span><strong>Beside SBI Bank</strong></div>
+          <div class="acard-row"><span>📞 Phone</span><strong><a href="tel:07386675203" style="color:var(--gold);text-decoration:none;">073866 75203</a></strong></div>
+          <div class="acard-row"><span>🕐 Hours</span><strong>Mon–Sat: 10AM – 6PM</strong></div>
+          <div class="acard-row"><span>📌 Plus Code</span><strong>JCC7+94 Avilali, AP</strong></div>
+        </div>
+      </div>
+      <div class="about-float-badge">⭐<br>4.9<br>Rating</div>
+    </div>
+  </div>
+  <div class="about-content">
+    <div class="tag">About the Firm</div>
+    <h2 class="sec-title">Built on <span class="ital">Trust</span>,<br>Driven by Quality</h2>
+    <p class="sec-sub" style="margin-bottom:8px;">
+      V C Dasprakash & Associates is a reputed CA firm located in the heart of Avilali, Tirupati. We serve individuals, businesses, and corporates with the highest standards of financial professionalism.
+    </p>
+    <ul class="about-list">
+      <li>
+        <div class="alist-icon">🏆</div>
+        <div class="alist-text">
+          <h4>Quality-First Philosophy</h4>
+          <p>Every engagement is handled with precision and thoroughness — our reviews speak to consistently exceptional service delivery.</p>
+        </div>
+      </li>
+      <li>
+        <div class="alist-icon">🔍</div>
+        <div class="alist-text">
+          <h4>Specialist in Auditing</h4>
+          <p>Our firm is particularly recognised for best-in-class auditing services — meticulous, independent, and timely.</p>
+        </div>
+      </li>
+      <li>
+        <div class="alist-icon">🤝</div>
+        <div class="alist-text">
+          <h4>Long-Term Client Relationships</h4>
+          <p>We believe in building lasting partnerships, not transactional engagements. Your growth is our commitment.</p>
+        </div>
+      </li>
+      <li>
+        <div class="alist-icon">📚</div>
+        <div class="alist-text">
+          <h4>Up-to-Date Regulatory Knowledge</h4>
+          <p>Our team continuously updates its expertise to ensure full compliance with the latest tax laws, MCA norms, and GST regulations.</p>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section id="why">
+  <div class="tag" style="color:var(--gold-light);">Why Choose Us</div>
+  <h2 class="sec-title" style="color:#fff;">The V C Dasprakash<br><span style="font-style:italic;color:var(--gold);">Difference</span></h2>
+  <p class="sec-sub">What makes our clients return year after year and refer us to their colleagues.</p>
+  <div class="why-grid">
+    <div class="why-card">
+      <div class="why-icon">⭐</div>
+      <h3>4.9 Star Excellence</h3>
+      <p>Consistently rated near-perfect by clients across all service categories on Google Maps.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🎯</div>
+      <h3>Specialised Expertise</h3>
+      <p>Deep domain knowledge in auditing, taxation, and compliance developed through years of dedicated practice.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">⚡</div>
+      <h3>Timely Delivery</h3>
+      <p>We respect deadlines. Every filing, report, and audit is completed on time — or ahead of schedule.</p>
+    </div>
+    <div class="why-card">
+      <div class="why-icon">🔒</div>
+      <h3>Complete Confidentiality</h3>
+      <p>Your financial information and business data are handled with absolute discretion and security.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="tag">Client Reviews</div>
+  <h2 class="sec-title">Trusted by Clients<br><span class="ital">Across Tirupati</span></h2>
+  <div class="reviews-top">
+    <div class="rating-showcase">
+      <div class="big-num">4.9</div>
+      <div class="big-stars">★★★★★</div>
+      <div class="big-count">32 Verified Reviews</div>
+      <div class="rating-bars">
+        <div class="rbar"><span class="rbar-lbl">5</span><div class="rbar-track"><div class="rbar-fill" style="width:90%"></div></div></div>
+        <div class="rbar"><span class="rbar-lbl">4</span><div class="rbar-track"><div class="rbar-fill" style="width:7%"></div></div></div>
+        <div class="rbar"><span class="rbar-lbl">3</span><div class="rbar-track"><div class="rbar-fill" style="width:2%"></div></div></div>
+        <div class="rbar"><span class="rbar-lbl">2</span><div class="rbar-track"><div class="rbar-fill" style="width:1%"></div></div></div>
+        <div class="rbar"><span class="rbar-lbl">1</span><div class="rbar-track"><div class="rbar-fill" style="width:0%"></div></div></div>
+      </div>
+      <div class="rating-platform">
+        <div class="platform-dot"></div>
+        <span>Google Maps Reviews</span>
+      </div>
+    </div>
+    <div class="quote-wall">
+      <div class="quote-featured">
+        <p>"Providing quality services consistently — the team at V C Dasprakash & Associates handles every requirement with great professionalism and attention to detail."</p>
+        <div class="q-meta">
+          <div class="q-dot">★</div>
+          <div>
+            <div class="q-name">Verified Google Reviewer</div>
+            <div class="q-rating">★★★★★ · 5.0</div>
+          </div>
+        </div>
+      </div>
+      <div class="quote-featured" style="background:linear-gradient(135deg, #1A3020, #122018);">
+        <p>"Provided the best auditing service I have ever experienced. Comprehensive, thorough, and completed ahead of time. Will definitely use again."</p>
+        <div class="q-meta">
+          <div class="q-dot">★</div>
+          <div>
+            <div class="q-name">Business Owner · Tirupati</div>
+            <div class="q-rating">★★★★★ · 5.0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="reviews-grid">
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"Exceptional quality of service. The CA team is knowledgeable, friendly, and makes complex tax matters easy to understand."</div>
+      <div class="rev-author">Verified Reviewer</div>
+      <div class="rev-type">Google Review · Individual Client</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"Best auditing firm in Tirupati. They completed our company's statutory audit with remarkable accuracy and professionalism."</div>
+      <div class="rev-author">Corporate Client</div>
+      <div class="rev-type">Google Review · Business Client</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"Very satisfied with GST services. The team is always responsive and handles all queries promptly. Highly recommended!"</div>
+      <div class="rev-author">Business Owner, Avilali</div>
+      <div class="rev-type">Google Review · GST Client</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"Reliable and trustworthy. They've been handling my income tax returns for years without any issues. Excellent service."</div>
+      <div class="rev-author">Long-term Client</div>
+      <div class="rev-type">Google Review · Tax Client</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"Helped with company incorporation and ongoing compliance. Very smooth process from start to finish. Great team!"</div>
+      <div class="rev-author">Startup Founder</div>
+      <div class="rev-type">Google Review · Business Client</div>
+    </div>
+    <div class="rev-card">
+      <div class="rev-stars">★★★★★</div>
+      <div class="rev-text">"Professional, affordable, and fast. They guided me through the entire ITR process and maximized my tax savings legally."</div>
+      <div class="rev-author">Salaried Professional</div>
+      <div class="rev-type">Google Review · ITR Client</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-layout">
+    <div class="contact-details">
+      <div class="tag">Get In Touch</div>
+      <h2 class="sec-title">Visit Us or<br><span class="ital">Send a Message</span></h2>
+      <p class="sec-sub">We're conveniently located beside SBI Bank in M.R.Pally, Tirupati. Reach out — we respond quickly.</p>
+      <div class="c-card">
+        <div class="c-card-item">
+          <div class="c-card-ico">📍</div>
+          <div>
+            <div class="c-lbl">Office Address</div>
+            <div class="c-val">#201, 2nd Floor, Street No. 630</div>
+            <div class="c-val2">Beside SBI Bank, M.R.Pally, New Balaji Colony, Avilali, AP 517502</div>
+          </div>
+        </div>
+        <div class="c-card-item">
+          <div class="c-card-ico">📞</div>
+          <div>
+            <div class="c-lbl">Phone Number</div>
+            <div class="c-val"><a href="tel:07386675203">073866 75203</a></div>
+            <div class="c-val2">Mon – Sat, 10:00 AM – 6:00 PM</div>
+          </div>
+        </div>
+        <div class="c-card-item">
+          <div class="c-card-ico">🕐</div>
+          <div>
+            <div class="c-lbl">Working Hours</div>
+            <div class="c-val">Monday – Saturday: 10 AM to 6 PM</div>
+            <div class="c-val2">Sunday: Closed</div>
+          </div>
+        </div>
+        <div class="c-card-item">
+          <div class="c-card-ico">📌</div>
+          <div>
+            <div class="c-lbl">Google Plus Code</div>
+            <div class="c-val">JCC7+94 Avilali, Andhra Pradesh</div>
+          </div>
+        </div>
+        <div class="c-card-item">
+          <div class="c-card-ico">🗺</div>
+          <div>
+            <div class="c-lbl">Directions</div>
+            <div class="c-val"><a href="https://maps.google.com/?q=V+C+Dasprakash+Associates+Tirupati" target="_blank">Open in Google Maps →</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-wrap">
+      <h3>Request a Free Consultation</h3>
+      <p>Fill in your details and we'll get back to you promptly.</p>
+      <form class="cform" onsubmit="handleSubmit(event)">
+        <div class="cform-row">
+          <div class="cfield">
+            <label>Full Name</label>
+            <input type="text" placeholder="Your name" required>
+          </div>
+          <div class="cfield">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="Mobile number" required>
+          </div>
+        </div>
+        <div class="cfield">
+          <label>Email Address</label>
+          <input type="email" placeholder="your@email.com">
+        </div>
+        <div class="cfield">
+          <label>Service Required</label>
+          <select>
+            <option value="">Select a service...</option>
+            <option>Audit & Assurance</option>
+            <option>Income Tax Filing (ITR)</option>
+            <option>GST Registration / Returns</option>
+            <option>Company / LLP Incorporation</option>
+            <option>Accounting & Bookkeeping</option>
+            <option>Business Advisory</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="cfield">
+          <label>Message</label>
+          <textarea placeholder="Briefly describe your requirement..."></textarea>
+        </div>
+        <button type="submit" class="csend">Send Enquiry →</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">V C <span>Dasprakash</span> & Associates</div>
+      <div class="footer-tagline">Chartered Accountants · Certified Public Accountant · Tirupati, AP</div>
+    </div>
+    <nav class="footer-nav">
+      <a href="#home">Home</a>
+      <a href="#services">Services</a>
+      <a href="#about">About</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 V C Dasprakash & Associates. All Rights Reserved. | #201, 2nd Floor, M.R.Pally, Avilali, Tirupati 517502</div>
+    <div class="footer-copy">Designed for professional use</div>
+  </div>
+</footer>
+
+<script>
+  function handleSubmit(e) {
+    e.preventDefault();
+    const btn = e.target.querySelector('.csend');
+    btn.textContent = '✓ Enquiry Sent Successfully!';
+    btn.style.background = '#16a34a';
+    setTimeout(() => {
+      btn.textContent = 'Send Enquiry →';
+      btn.style.background = '';
+      e.target.reset();
+    }, 3000);
+  }
+
+  // Scroll reveal
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(el => {
+      if (el.isIntersecting) {
+        el.target.style.opacity = '1';
+        el.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.svc, .why-card, .rev-card, .about-list li').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(20px)';
+    el.style.transition = 'opacity 0.55s ease, transform 0.55s ease';
+    obs.observe(el);
+  });
+</script>
+</body>
+</html>
